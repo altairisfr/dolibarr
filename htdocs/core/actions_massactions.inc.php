@@ -442,6 +442,12 @@ if (!$error && $massaction == 'confirm_presend') {
 					}
 				}
 
+				$parameters = array('sendto' => &$sendto, 'objectobj' => $objectobj);
+				$reshook = $hookmanager->executeHooks('eMailSendTo', $parameters, $object, $action);
+				if ($reshook < 0) {
+					setEventMessages($hookmanager->error, $hookmanager->errors, 'errors');
+				}
+
 				if (empty($sendto)) {
 					if ($objectobj->element == 'societe') {
 						/** @var Societe $objectobj */
